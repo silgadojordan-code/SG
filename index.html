@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SG — Moda & Estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-primary: #14110b;
+      --bg-secondary: #1b170f;
+      --bg-card: #19150e;
+      --gold: #d4af37;
+      --gold-light: #e5c158;
+      --gold-deep: #9c7a21;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.34);
+      --text-main: #f5efe2;
+      --text-muted: #b5aa94;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08), transparent 45%),
+        linear-gradient(180deg, #120f0a 0%, var(--bg-primary) 35%, var(--bg-secondary) 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+        .top-bar {
+      background: #0d0b07;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .top-bar span { color: var(--text-muted); margin: 0 8px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(18, 15, 10, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 74px;
+      padding: 10px 0;
+    }
+    .brand-logo { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-monogram {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 36px;
+      line-height: 0.9;
+      color: var(--gold-light);
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #0d0b07;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 8px rgba(229, 193, 88, 0.85);
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .search-box { position: relative; display: none; }
+    .search-input {
+      width: 195px;
+      padding: 9px 14px 9px 34px;
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      font-size: 12px;
+      background: #100d08;
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold-light); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--gold);
+      pointer-events: none;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: #100d08;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-btn:hover { background: var(--gold); color: #120f0a; }
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #120f0a;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .mobile-search-bar { padding: 0 0 12px; }
+    .mobile-search-bar .search-box,
+    .mobile-search-bar .search-input { display: block; width: 100%; }
+        .hero {
+      position: relative;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      background: #0d0b07;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      filter: contrast(1.08) saturate(0.75) sepia(0.22);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14, 11, 7, 0.96) 0%, rgba(18, 15, 10, 0.82) 55%, rgba(14, 11, 7, 0.58) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 650px; padding: 58px 0; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0d0b07;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); font-weight: 500; }
+    .hero-desc { font-size: 15px; color: var(--text-muted); max-width: 520px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      color: #120f0a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 232, 163, 0.45);
+      cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 13, 8, 0.72);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      cursor: pointer;
+    }
+    .gold-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent); }
+        .section { padding: 56px 0; }
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: #120f0a;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #120f0a;
+      border-color: var(--gold-light);
+    }
+
+    .products-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .product-media { position: relative; width: 100%; height: 220px; background: #221d13; overflow: hidden; }
+    .product-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #0d0b07;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .product-body { display: flex; flex-direction: column; flex: 1; padding: 16px; }
+    .product-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .size-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .size-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .size-btn {
+      min-width: 36px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: #120f0a;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .size-btn.active { background: var(--gold); color: #120f0a; border-color: var(--gold-light); }
+        .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .product-price { font-size: 16px; font-weight: 800; color: var(--gold-light); }
+    .add-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: #100d08;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .add-btn:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #120f0a; }
+
+    .editorial-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    .editorial-media {
+      width: 100%;
+      height: 260px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #221d13;
+      border: 1px solid var(--gold-border);
+    }
+    .editorial-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .editorial-copy p { color: var(--text-muted); font-size: 14px; margin: 12px 0 20px; }
+
+    .collections-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .collection-card {
+      position: relative;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #120f0a;
+      border: 1px solid var(--gold-border);
+      cursor: pointer;
+    }
+    .collection-card img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.72; }
+    .collection-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 28%, rgba(12, 10, 6, 0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+    .collection-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .collection-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--text-main);
+    }
+
+    .site-footer {
+      background: #0d0b07;
+      color: var(--text-main);
+      padding: 44px 0 28px;
+      border-top: 1px solid var(--gold-border);
+    }
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .footer-note { font-size: 13px; color: var(--text-muted); max-width: 440px; }
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: #8f8470;
+    }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 80; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--bg-primary);
+      border-left: 1px solid var(--gold-border);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: #0d0b07;
+      color: var(--gold-light);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .drawer-title { font-family: var(--font-serif); font-size: 22px; font-weight: 600; text-transform: uppercase; }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .shipping-banner {
+      padding: 12px 20px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .shipping-banner strong { color: var(--gold-light); }
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(212, 175, 55, 0.16);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); width: 0%; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .empty-cart { text-align: center; padding: 48px 16px; color: var(--text-muted); font-size: 14px; }
+    .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+    .cart-item-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #221d13;
+      border: 1px solid var(--gold-border);
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .cart-item-meta { font-size: 11px; color: var(--text-muted); margin: 2px 0 8px; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-border);
+      background: #100d08;
+      color: var(--gold-light);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #a69880;
+      font-size: 11px;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .drawer-footer { padding: 18px 20px; border-top: 1px solid var(--gold-border); background: var(--bg-secondary); }
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0d0b07;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (min-width: 640px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .collections-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+    }
+    @media (min-width: 768px) {
+      .nav-links, .header-actions .search-box { display: flex; }
+      .header-actions .search-box { display: block; }
+      .mobile-search-bar { display: none; }
+      .section-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .editorial-grid { grid-template-columns: 1fr 1fr; }
+      .product-media { height: 250px; }
+    }
+    @media (min-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(4, 1fr); }
+      .hero-title { font-size: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    SGH Repostería Artesanal <span>•</span> Horno Diario &amp; Detalles <span>•</span> Envíos Locales
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#inicio" class="brand-logo" aria-label="SGH Repostería">
+          <span class="brand-monogram">SGH</span>
+          <span class="brand-pill"><span class="brand-dot"></span>Repostería</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#catalogo">Catálogo</a>
+          <a href="#nosotros">SGH</a>
+          <a href="#colecciones">Especiales</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="search-input" data-search-input placeholder="Buscar postres..." />
+          </div>
+
+          <button type="button" class="cart-btn" id="openCartBtn" aria-label="Abrir pedido">
+            <span>Pedido</span>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-search-bar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" class="search-input" data-search-input placeholder="Buscar tortas, postres..." />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <img
+      src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=80"
+      alt="Tarta artesanal de chocolate oscuro"
+      class="hero-bg"
+    />
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-tag">Alta Repostería • SGH</div>
+      <h1 class="hero-title">Dulzura Oscura <em>Hecha a Mano</em></h1>
+      <p class="hero-desc">
+        Tortas de autor, chocolates intensos y cajas para regalar preparados con ingredientes seleccionados y acabado elegante.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+        <a href="#colecciones" class="btn-secondary">Especiales</a>
+      </div>
+    </div>
+  </section>
+  <div class="gold-divider"></div>
+
+  <section class="section" id="catalogo">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Horno Diario</div>
+          <h2 class="section-title">Catálogo SGH</h2>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button type="button" class="filter-btn active" data-category="Todos">Todos</button>
+          <button type="button" class="filter-btn" data-category="Tortas">Tortas</button>
+          <button type="button" class="filter-btn" data-category="Postres">Postres</button>
+          <button type="button" class="filter-btn" data-category="Cajas">Cajas</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="nosotros">
+    <div class="container">
+      <div class="editorial-grid">
+        <div class="editorial-media">
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=80"
+            alt="Preparación artesanal de postres SGH"
+          />
+        </div>
+        <div class="editorial-copy">
+          <div class="section-kicker">Nuestra Esencia</div>
+          <h2 class="section-title">Elegancia en Cada Bocado</h2>
+          <p>
+            En SGH combinamos recetas cuidadas, coberturas profundas y presentaciones sobrias para celebrar momentos especiales o darte un gusto sin prisas.
+          </p>
+          <a href="#catalogo" class="btn-primary">Explorar Sabores</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="colecciones">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Selección Especial</div>
+          <h2 class="section-title">Líneas de Repostería</h2>
+        </div>
+      </div>
+
+      <div class="collections-grid">
+        <div class="collection-card" data-filter-jump="Tortas">
+          <img
+            src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80"
+            alt="Tortas de autor"
+          />
+          <div class="collection-scrim">
+            <span class="collection-tag">Celebraciones</span>
+            <h3 class="collection-name">Tortas</h3>
+          </div>
+        </div>
+
+        <div class="collection-card" data-filter-jump="Postres">
+          <img
+            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80"
+            alt="Postres individuales"
+          />
+          <div class="collection-scrim">
+            <span class="collection-tag">Antojo Diario</span>
+            <h3 class="collection-name">Postres</h3>
+          </div>
+        </div>
+
+        <div class="collection-card" data-filter-jump="Cajas">
+          <img
+            src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=900&q=80"
+            alt="Cajas para regalar"
+          />
+          <div class="collection-scrim">
+            <span class="collection-tag">Detalles</span>
+            <h3 class="collection-name">Cajas</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#inicio" class="brand-logo" aria-label="SGH Repostería">
+          <span class="brand-monogram">SGH</span>
+          <span class="brand-pill"><span class="brand-dot"></span>Repostería</span>
+        </a>
+        <p class="footer-note">
+          Repostería artesanal SGH. Preparaciones frescas bajo pedido, detalles con presencia y sabor memorable.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SGH. Todos los derechos reservados.</span>
+        <span>Hecho con dedicación</span>
+      </div>
+    </div>
+  </footer>
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de pedido">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Tu Pedido</h3>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Cerrar pedido">×</button>
+    </div>
+
+    <div class="shipping-banner">
+      <div id="shippingText">Agrega <strong>$80.000</strong> más para envío local gratis</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgress"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartBody"></div>
+
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <button type="button" class="btn-primary" style="width: 100%;" id="checkoutBtn">
+        Confirmar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FREE_SHIPPING_THRESHOLD = 80000;
+
+    const PRODUCTS = [
+      {
+        id: "torta-trufa-negra",
+        name: "Torta Trufa Negra 70%",
+        category: "Tortas",
+        price: 75000,
+        badge: "Favorita",
+        sizes: ["6p", "10p", "16p"],
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "torta-caramelo-salado",
+        name: "Torta Caramelo y Avellana",
+        category: "Tortas",
+        price: 82000,
+        badge: "Nuevo",
+        sizes: ["6p", "10p", "16p"],
+        image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "brownie-fudge-dorado",
+        name: "Brownie Fudge de Cacao",
+        category: "Postres",
+        price: 24000,
+        badge: "Horneado",
+        sizes: ["S", "M", "L"],
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "tarta-crema-vainilla",
+        name: "Tarta Cremosa de Vainilla",
+        category: "Postres",
+        price: 28000,
+        badge: "",
+        sizes: ["S", "M", "L"],
+        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "caja-degustacion-sgh",
+        name: "Caja Degustación SGH",
+        category: "Cajas",
+        price: 54000,
+        badge: "Regalo",
+        sizes: ["4u", "6u", "12u"],
+        image: "
+    const state = {
+      category: "Todos",
+      search: "",
+      selectedSizes: {},
+      cart: []
+    };
+
+    PRODUCTS.forEach((p) => {
+      state.selectedSizes[p.id] = p.sizes[0];
+    });
+
+    const productsGrid = document.getElementById("productsGrid");
+    const filterBar = document.getElementById("filterBar");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartBody = document.getElementById("cartBody");
+    const cartCount = document.getElementById("cartCount");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const shippingText = document.getElementById("shippingText");
+    const shippingProgress = document.getElementById("shippingProgress");
+    const toast = document.getElementById("toast");
+
+    function formatMoney(amount) {
+      return "$" + Number(amount || 0).toLocaleString("es-CO");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      return PRODUCTS.filter((item) => {
+        const matchCat = state.category === "Todos" || item.category === state.category;
+        const matchSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      if (!list.length) {
+        productsGrid.innerHTML =
+          '<p style="grid-column:1/-1;text-align:center;padding:32px;color:#b5aa94;">No encontramos postres con ese filtro.</p>';
+        return;
+      }
+
+      productsGrid.innerHTML = list
+        .map((product) => {
+          const activeSize = state.selectedSizes[product.id] || product.sizes[0];
+          const sizesHtml = product.sizes
+            .map(
+              (sz) =>
+                `<button type="button" class="size-btn ${sz === activeSize ? "active" : ""}" data-select-size="${product.id}" data-size="${sz}">${sz}</button>`
+            )
+            .join("");
+
+          return `
+            <article class="product-card">
+              <div class="product-media">
+                <img src="${product.image}" alt="${product.name}" loading="lazy" />
+                ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
+              </div>
+              <div class="product-body">
+                <div class="product-cat">${product.category}</div>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="size-label">Presentación</div>
+                <div class="size-list">${sizesHtml}</div>
+                <div class="product-footer">
+                  <span class="product-price">${formatMoney(product.price)}</span>
+                  <button type="button" class="add-btn" data-add-id="${product.id}">Agregar</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const size = state.selectedSizes[product.id] || product.sizes[0];
+      const existing = state.cart.find((item) => item.id === product.id && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size,
+          qty: 1
+        });
+      }
+
+      renderCart();
+      showToast(`Agregado: ${product.name} (${size})`);
+    }
+
+    function updateQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCount.textContent = String(totalQty);
+      cartSubtotal.textContent = formatMoney(subtotal);
+
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      shippingProgress.style.width = `${pct}%`;
+
+      if (subtotal === 0) {
+        shippingText.innerHTML = `Agrega <strong>${formatMoney(FREE_SHIPPING_THRESHOLD)}</strong> más para envío local gratis`;
+      } else if (remaining > 0) {
+        shippingText.innerHTML = `Te faltan <strong>${formatMoney(remaining)}</strong> para envío local gratis`;
+      } else {
+        shippingText.innerHTML = `¡Tienes <strong>envío local gratis</strong> en SGH!`;
+      }
+
+      if (!state.cart.length) {
+        cartBody.innerHTML = '<div class="empty-cart">Tu pedido está vacío. Agrega una torta o caja desde el catálogo.</div>';
+        return;
+      }
+
+      cartBody.innerHTML = state.cart
+        .map(
+          (item, idx) => `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}" class="cart-item-img" />
+              <div class="cart-item-info">
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-meta">Opción: ${item.size} • ${formatMoney(item.price)}</div>
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1">−</button>
+                  <span>${item.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1">+</button>
+                  <button type="button" class="remove-btn" data-qty-idx="${idx}" data-delta="-999">Quitar</button>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      cartBackdrop.classList.add("open");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartBackdrop.classList.remove("open");
+    }
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderProducts();
+    });
+
+    document.querySelectorAll("[data-search-input]").forEach((input) => {
+      input.addEventListener("input", (e) => {
+        const val = e.target.value;
+        state.search = val;
+        document.querySelectorAll("[data-search-input]").forEach((other) => {
+          if (other !== e.target) other.value = val;
+        });
+        renderProducts();
+      });
+    });
+
+    productsGrid.addEventListener("click", (e) => {
+      const sizeBtn = e.target.closest("[data-select-size]");
+      if (sizeBtn) {
+        const id = sizeBtn.dataset.selectSize;
+        state.selectedSizes[id] = sizeBtn.dataset.size;
+        renderProducts();
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add-id]");
+      if (addBtn) {
+        addToCart(addBtn.dataset.addId);
+      }
+    });
+
+    document.querySelectorAll("[data-filter-jump]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const cat = card.dataset.filterJump;
+        state.category = cat;
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.category === cat);
+        });
+        renderProducts();
+        document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    cartBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-qty-idx]");
+      if (!btn) return;
+      updateQty(Number(btn.dataset.qtyIdx), Number(btn.dataset.delta));
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("Agrega algún postre primero");
+        return;
+      }
+      const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      showToast(`Pedido listo por ${formatMoney(total)} en SGH`);
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
